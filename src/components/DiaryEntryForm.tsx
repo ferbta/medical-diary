@@ -145,7 +145,7 @@ export function DiaryEntryForm({ initialData, isEdit = false }: DiaryEntryFormPr
                             />
                         </div>
                         {showCalendar && (
-                            <div className="absolute z-50 top-full mt-2 left-0 shadow-2xl">
+                            <div className="absolute z-50 top-full mt-2 left-0 sm:left-auto sm:right-0 shadow-2xl w-[calc(100vw-4rem)] sm:w-[320px] max-w-[calc(100vw-2rem)]">
                                 <Calendar
                                     selectedDate={new Date(formData.examinationDate)}
                                     onSelectDate={handleDateChange}
