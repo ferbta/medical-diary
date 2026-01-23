@@ -19,9 +19,9 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16">
                     <div className="flex items-center">
-                        <Link href="/dashboard" className="text-xl font-bold text-sky-400 flex items-center gap-2">
-                            <Activity className="h-6 w-6" />
-                            Hồ sơ khám thai
+                        <Link href="/dashboard" className="text-lg sm:text-xl font-bold text-sky-400 flex items-center gap-2">
+                            <Activity className="h-5 w-5 sm:h-6 sm:w-6" />
+                            <span>Hồ sơ khám thai</span>
                         </Link>
                     </div>
                     <div className="flex space-x-4">
@@ -40,7 +40,7 @@ export default function Navbar() {
                                     )}
                                 >
                                     <Icon className="h-4 w-4" />
-                                    {item.name}
+                                    <span className="hidden sm:inline">{item.name}</span>
                                 </Link>
                             );
                         })}

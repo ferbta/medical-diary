@@ -12,12 +12,12 @@ export function DiaryEntryCard({ entry }: DiaryEntryCardProps) {
         <Link href={`/diary/${entry.id}`} className="block group">
             <Card className="hover:border-sky-500/50 transition-colors h-full">
                 <CardHeader className="pb-3">
-                    <div className="flex justify-between items-start">
-                        <CardTitle className="group-hover:text-sky-400 transition-colors line-clamp-1">
+                    <div className="flex flex-col sm:flex-row justify-between items-start gap-2">
+                        <CardTitle className="group-hover:text-sky-400 transition-colors line-clamp-1 text-base sm:text-lg">
                             {entry.title}
                         </CardTitle>
-                        <span className="text-xs text-slate-500 flex items-center gap-1 shrink-0">
-                            <CalendarIcon className="h-3 w-3" />
+                        <span className="text-[10px] sm:text-xs text-slate-500 flex items-center gap-1 shrink-0 bg-slate-800/50 px-2 py-0.5 rounded-full border border-slate-700/30">
+                            <CalendarIcon className="h-2.5 w-2.5 sm:h-3 sm:w-3" />
                             {format(new Date(entry.examinationDate), 'dd/MM/yyyy')}
                         </span>
                     </div>

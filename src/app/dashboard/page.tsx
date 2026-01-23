@@ -56,12 +56,12 @@ export default function DashboardPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 shadow-xl">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-gradient-to-r from-slate-900 to-slate-800 p-4 sm:p-6 rounded-2xl border border-slate-800 shadow-xl gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">Nhật ký Sức khỏe</h1>
-                    <p className="text-slate-400">Theo dõi các lần khám bệnh và hồ sơ y tế của bạn.</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-white mb-1 sm:mb-2">Nhật ký Sức khỏe</h1>
+                    <p className="text-slate-400 text-sm sm:text-base">Theo dõi các lần khám bệnh và hồ sơ y tế của bạn.</p>
                 </div>
-                <Button onClick={handleCreateNew} size="lg" className="shadow-lg shadow-sky-500/20">
+                <Button onClick={handleCreateNew} size="lg" className="w-full sm:w-auto shadow-lg shadow-sky-500/20">
                     <Plus className="h-5 w-5 mr-2" />
                     Thêm ghi chép
                 </Button>
@@ -95,8 +95,8 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="flex items-center justify-between">
-                        <h2 className="text-xl font-semibold text-slate-100">
+                    <div className="flex items-center justify-between gap-2">
+                        <h2 className="text-lg sm:text-xl font-semibold text-slate-100 truncate">
                             {selectedDate
                                 ? `Ghi chép cho ngày ${format(selectedDate, 'dd/MM/yyyy')}`
                                 : 'Ghi chép gần đây'
@@ -107,7 +107,7 @@ export default function DashboardPage() {
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => setSelectedDate(null)}
-                                className="text-sky-400"
+                                className="text-sky-400 shrink-0"
                             >
                                 Xóa bộ lọc
                             </Button>
