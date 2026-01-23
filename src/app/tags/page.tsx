@@ -1,0 +1,206 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import { Tag as TagIcon, Plus, Edit2, Trash2, Save, X, AlertTriangle } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { LoadingSpinner } from '@/components/ui/Loading';
+
+interface Tag {
+    id: string;
+    name: string;
+}
+
+export default function TagsPage() {
+    const [tags, setTags] = useState<Tag[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [newTagName, setNewTagName] = useState('');
+    const [editingTag, setEditingTag] = useState<Tag | null>(null);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        fetchTags();
+    }, []);
+
+    const fetchTags = async () => {
+        try {
+            const res = await fetch('/api/tags');
+            if (res.ok) {
+                setTags(await res.json());
+            }
+        } catch (err) {
+            console.error('Failed to fetch tags', err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleCreate = async (e: React.FormEvent) => {
+        e.preventDefault();
+        setError('');
+        if (!newTagName.trim()) return;
+
+        try {
+            const res = await fetch('/api/tags', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: newTagName }),
+            });
+
+            if (res.ok) {
+                setNewTagName('');
+                fetchTags();
+            } else {
+                const data = await res.json();
+                setError(data.error || 'Failed to create tag');
+            }
+        } catch (err) {
+            setError('Failed to create tag');
+        }
+    };
+
+    const handleUpdate = async () => {
+        if (!editingTag || !editingTag.name.trim()) return;
+        setError('');
+
+        try {
+            const res = await fetch(`/api/tags/${editingTag.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: editingTag.name }),
+            });
+
+            if (res.ok) {
+                setEditingTag(null);
+                fetchTags();
+            } else {
+                const data = await res.json();
+                setError(data.error || 'Failed to update tag');
+            }
+        } catch (err) {
+            setError('Failed to update tag');
+        }
+    };
+
+    const handleDelete = async (id: string) => {
+        setError('');
+        if (!confirm('Are you sure you want to delete this tag?')) return;
+
+        try {
+            const res = await fetch(`/api/tags/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                fetchTags();
+            } else {
+                const data = await res.json();
+                setError(data.error || 'Failed to delete tag');
+            }
+        } catch (err) {
+            setError('Failed to delete tag');
+        }
+    };
+
+    return (
+        <div className="max-w-4xl mx-auto space-y-6">
+            <h1 className="text-3xl font-bold text-white mb-6">Tag Management</h1>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Create New Tag</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <form onSubmit={handleCreate} className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium text-slate-300 mb-1">Tag Name</label>
+                                <input
+                                    type="text"
+                                    value={newTagName}
+                                    onChange={(e) => setNewTagName(e.target.value)}
+                                    className="w-full bg-slate-800 border border-slate-700 rounded-md px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-sky-500"
+                                    placeholder="e.g. Cardiology"
+                                />
+                            </div>
+                            <Button type="submit" disabled={!newTagName.trim()}>
+                                <Plus className="h-4 w-4 mr-2" />
+                                Add Tag
+                            </Button>
+                        </form>
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Existing Tags</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        {loading ? (
+                            <LoadingSpinner />
+                        ) : tags.length === 0 ? (
+                            <p className="text-slate-500">No tags found.</p>
+                        ) : (
+                            <div className="space-y-2 max-h-[500px] overflow-y-auto pr-2">
+                                {error && (
+                                    <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-500 rounded-md text-sm flex items-start gap-2 mb-4">
+                                        <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+                                        {error}
+                                    </div>
+                                )}
+
+                                {tags.map((tag) => (
+                                    <div
+                                        key={tag.id}
+                                        className="flex items-center justify-between p-3 bg-slate-800/50 rounded-lg border border-slate-700/50 group hover:border-slate-600 transition-colors"
+                                    >
+                                        {editingTag?.id === tag.id ? (
+                                            <div className="flex bg-slate-800 rounded-md border border-slate-600 flex-1 mr-2">
+                                                <input
+                                                    type="text"
+                                                    value={editingTag.name}
+                                                    onChange={(e) => setEditingTag({ ...editingTag, name: e.target.value })}
+                                                    className="bg-transparent px-3 py-1 text-white focus:outline-none flex-1"
+                                                    autoFocus
+                                                />
+                                                <button onClick={handleUpdate} className="px-2 hover:text-green-400">
+                                                    <Save className="h-4 w-4" />
+                                                </button>
+                                                <button onClick={() => setEditingTag(null)} className="px-2 hover:text-red-400">
+                                                    <X className="h-4 w-4" />
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <div className="flex items-center gap-2 text-slate-300">
+                                                <TagIcon className="h-4 w-4 text-sky-500" />
+                                                <span>{tag.name}</span>
+                                            </div>
+                                        )}
+
+                                        {editingTag?.id !== tag.id && (
+                                            <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    className="h-8 w-8 p-0"
+                                                    onClick={() => setEditingTag(tag)}
+                                                >
+                                                    <Edit2 className="h-4 w-4 text-slate-400 hover:text-white" />
+                                                </Button>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    className="h-8 w-8 p-0"
+                                                    onClick={() => handleDelete(tag.id)}
+                                                >
+                                                    <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-500" />
+                                                </Button>
+                                            </div>
+                                        )}
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+    );
+}
