@@ -58,12 +58,12 @@ export default function DashboardPage() {
         <div className="space-y-6">
             <div className="flex justify-between items-center bg-gradient-to-r from-slate-900 to-slate-800 p-6 rounded-2xl border border-slate-800 shadow-xl">
                 <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">My Health Diary</h1>
-                    <p className="text-slate-400">Track your medical examinations and records.</p>
+                    <h1 className="text-3xl font-bold text-white mb-2">Nhật ký Sức khỏe</h1>
+                    <p className="text-slate-400">Theo dõi các lần khám bệnh và hồ sơ y tế của bạn.</p>
                 </div>
                 <Button onClick={handleCreateNew} size="lg" className="shadow-lg shadow-sky-500/20">
                     <Plus className="h-5 w-5 mr-2" />
-                    New Entry
+                    Thêm ghi chép
                 </Button>
             </div>
 
@@ -78,14 +78,14 @@ export default function DashboardPage() {
                     />
 
                     <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 hidden lg:block">
-                        <h3 className="text-slate-100 font-semibold mb-2">Quick Stats</h3>
+                        <h3 className="text-slate-100 font-semibold mb-2">Thống kê nhanh</h3>
                         <div className="text-slate-400 text-sm space-y-2">
                             <div className="flex justify-between">
-                                <span>Total Entries</span>
+                                <span>Tổng cộng</span>
                                 <span className="text-sky-400 font-mono">{entries.length}</span>
                             </div>
                             <div className="flex justify-between">
-                                <span>This Month</span>
+                                <span>Trong tháng này</span>
                                 <span className="text-sky-400 font-mono">
                                     {entries.filter(e => new Date(e.examinationDate).getMonth() === new Date().getMonth()).length}
                                 </span>
@@ -98,8 +98,8 @@ export default function DashboardPage() {
                     <div className="flex items-center justify-between">
                         <h2 className="text-xl font-semibold text-slate-100">
                             {selectedDate
-                                ? `Entries for ${format(selectedDate, 'MMMM d, yyyy')}`
-                                : 'Recent Entries'
+                                ? `Ghi chép cho ngày ${format(selectedDate, 'dd/MM/yyyy')}`
+                                : 'Ghi chép gần đây'
                             }
                         </h2>
                         {selectedDate && (
@@ -109,7 +109,7 @@ export default function DashboardPage() {
                                 onClick={() => setSelectedDate(null)}
                                 className="text-sky-400"
                             >
-                                Clear Filter
+                                Xóa bộ lọc
                             </Button>
                         )}
                     </div>
@@ -124,9 +124,9 @@ export default function DashboardPage() {
                         </div>
                     ) : (
                         <div className="text-center py-12 bg-slate-900/50 rounded-xl border border-slate-800 border-dashed">
-                            <p className="text-slate-500">No entries found.</p>
+                            <p className="text-slate-500">Không tìm thấy ghi chép nào.</p>
                             <Button variant="ghost" className="mt-2 text-sky-400" onClick={handleCreateNew}>
-                                Create your first entry
+                                Tạo ghi chép đầu tiên của bạn
                             </Button>
                         </div>
                     )}

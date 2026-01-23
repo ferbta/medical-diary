@@ -9,9 +9,9 @@ export default function Navbar() {
     const pathname = usePathname();
 
     const navItems = [
-        { name: 'Dashboard', href: '/dashboard', icon: Activity },
-        { name: 'New Entry', href: '/diary/new', icon: Book },
-        { name: 'Tags', href: '/tags', icon: Tag },
+        { name: 'Tổng quan', href: '/dashboard', icon: Activity },
+        { name: 'Ghi chép mới', href: '/diary/new', icon: Book },
+        { name: 'Quản lý thẻ', href: '/tags', icon: Tag },
     ];
 
     return (
@@ -21,7 +21,7 @@ export default function Navbar() {
                     <div className="flex items-center">
                         <Link href="/dashboard" className="text-xl font-bold text-sky-400 flex items-center gap-2">
                             <Activity className="h-6 w-6" />
-                            MediDiary
+                            Hồ sơ khám thai
                         </Link>
                     </div>
                     <div className="flex space-x-4">

@@ -47,7 +47,7 @@ export async function GET(request: NextRequest) {
     } catch (error) {
         console.error('Error fetching diary entries:', error);
         return NextResponse.json(
-            { error: 'Failed to fetch diary entries' },
+            { error: 'Không thể tải danh sách nhật ký' },
             { status: 500 }
         );
     }
@@ -58,9 +58,9 @@ export async function POST(request: NextRequest) {
         const body = await request.json();
         const { title, content, examinationDate, tagIDs, images } = body; // images is array of public_id strings
 
-        if (!title || !content || !examinationDate) {
+        if (!title || !examinationDate) {
             return NextResponse.json(
-                { error: 'Missing required fields' },
+                { error: 'Thiếu thông tin bắt buộc (Tiêu đề hoặc Ngày khám)' },
                 { status: 400 }
             );
         }

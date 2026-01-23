@@ -6,8 +6,8 @@ import Navbar from '@/components/Navbar';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: 'MediDiary',
-  description: 'Medical Examination Diary',
+  title: 'Hồ sơ khám thai',
+  description: 'Hồ sơ khám thai',
 };
 
 export default function RootLayout({
@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body className={`${inter.className} min-h-screen antialiased overflow-x-hidden selection:bg-sky-500/30`}>
         {/* Animated Background */}
         <div className="fixed inset-0 -z-10 overflow-hidden">
