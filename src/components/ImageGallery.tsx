@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 interface ImageGalleryProps {
@@ -10,13 +10,18 @@ interface ImageGalleryProps {
 
 export function ImageGallery({ images }: ImageGalleryProps) {
     const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const [imageLoading, setImageLoading] = useState(false);
 
-    const openLightbox = (index: number) => setLightboxIndex(index);
+    const openLightbox = (index: number) => {
+        setImageLoading(true);
+        setLightboxIndex(index);
+    };
     const closeLightbox = () => setLightboxIndex(null);
 
     const nextImage = (e?: React.MouseEvent) => {
         e?.stopPropagation();
         if (lightboxIndex !== null) {
+            setImageLoading(true);
             setLightboxIndex((prev) => (prev !== null && prev < images.length - 1 ? prev + 1 : 0));
         }
     };
@@ -24,6 +29,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
     const prevImage = (e?: React.MouseEvent) => {
         e?.stopPropagation();
         if (lightboxIndex !== null) {
+            setImageLoading(true);
             setLightboxIndex((prev) => (prev !== null && prev > 0 ? prev - 1 : images.length - 1));
         }
     };
@@ -89,10 +95,17 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                         className="max-w-5xl max-h-[75vh] md:max-h-[85vh] w-full h-full flex flex-col items-center justify-center relative z-[105]"
                         onClick={(e) => e.stopPropagation()}
                     >
+                        {imageLoading && (
+                            <div className="absolute inset-0 flex items-center justify-center z-[106] bg-black/20">
+                                <Loader2 className="h-10 w-10 animate-spin text-sky-500" />
+                            </div>
+                        )}
                         <img
                             src={`https://res.cloudinary.com/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/image/upload/q_auto,f_auto/${images[lightboxIndex].publicId}`}
                             alt="Full screen view"
                             className="max-w-full max-h-full object-contain rounded-md shadow-2xl"
+                            onLoad={() => setImageLoading(false)}
+                            onError={() => setImageLoading(false)}
                         />
                         <div className="absolute bottom-[-50px] md:bottom-[-60px] text-white/50 text-xs md:text-sm font-medium bg-slate-900/50 px-3 py-1 rounded-full border border-slate-800/50">
                             Hình ảnh {lightboxIndex + 1} / {images.length}

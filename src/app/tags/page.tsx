@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Tag as TagIcon, Plus, Edit2, Trash2, Save, X, AlertTriangle } from 'lucide-react';
+import { Tag as TagIcon, Plus, Edit2, Trash2, Save, X, AlertTriangle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/Loading';
@@ -17,6 +17,9 @@ export default function TagsPage() {
     const [newTagName, setNewTagName] = useState('');
     const [editingTag, setEditingTag] = useState<Tag | null>(null);
     const [error, setError] = useState('');
+    const [isCreating, setIsCreating] = useState(false);
+    const [isUpdating, setIsUpdating] = useState(false);
+    const [deletingId, setDeletingId] = useState<string | null>(null);
 
     useEffect(() => {
         fetchTags();
@@ -40,6 +43,7 @@ export default function TagsPage() {
         setError('');
         if (!newTagName.trim()) return;
 
+        setIsCreating(true);
         try {
             const res = await fetch('/api/tags', {
                 method: 'POST',
@@ -56,6 +60,8 @@ export default function TagsPage() {
             }
         } catch (err) {
             setError('Không thể tạo thẻ');
+        } finally {
+            setIsCreating(false);
         }
     };
 
@@ -63,6 +69,7 @@ export default function TagsPage() {
         if (!editingTag || !editingTag.name.trim()) return;
         setError('');
 
+        setIsUpdating(true);
         try {
             const res = await fetch(`/api/tags/${editingTag.id}`, {
                 method: 'PUT',
@@ -79,6 +86,8 @@ export default function TagsPage() {
             }
         } catch (err) {
             setError('Không thể cập nhật thẻ');
+        } finally {
+            setIsUpdating(false);
         }
     };
 
@@ -86,6 +95,7 @@ export default function TagsPage() {
         setError('');
         if (!confirm('Bạn có chắc chắn muốn xóa thẻ này?')) return;
 
+        setDeletingId(id);
         try {
             const res = await fetch(`/api/tags/${id}`, { method: 'DELETE' });
             if (res.ok) {
@@ -96,6 +106,8 @@ export default function TagsPage() {
             }
         } catch (err) {
             setError('Không thể xóa thẻ');
+        } finally {
+            setDeletingId(null);
         }
     };
 
@@ -120,8 +132,12 @@ export default function TagsPage() {
                                     placeholder="vd: Khám thai, Siêu âm..."
                                 />
                             </div>
-                            <Button type="submit" disabled={!newTagName.trim()}>
-                                <Plus className="h-4 w-4 mr-2" />
+                            <Button type="submit" disabled={!newTagName.trim() || isCreating}>
+                                {isCreating ? (
+                                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                                ) : (
+                                    <Plus className="h-4 w-4 mr-2" />
+                                )}
                                 Thêm thẻ
                             </Button>
                         </form>
@@ -160,8 +176,12 @@ export default function TagsPage() {
                                                     className="bg-transparent px-3 py-1 text-white focus:outline-none flex-1"
                                                     autoFocus
                                                 />
-                                                <button onClick={handleUpdate} className="px-2 hover:text-green-400">
-                                                    <Save className="h-4 w-4" />
+                                                <button
+                                                    onClick={handleUpdate}
+                                                    className="px-2 hover:text-green-400 disabled:opacity-50"
+                                                    disabled={isUpdating}
+                                                >
+                                                    {isUpdating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
                                                 </button>
                                                 <button onClick={() => setEditingTag(null)} className="px-2 hover:text-red-400">
                                                     <X className="h-4 w-4" />
@@ -189,8 +209,13 @@ export default function TagsPage() {
                                                     size="sm"
                                                     className="h-8 w-8 p-0"
                                                     onClick={() => handleDelete(tag.id)}
+                                                    disabled={deletingId === tag.id}
                                                 >
-                                                    <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-500" />
+                                                    {deletingId === tag.id ? (
+                                                        <Loader2 className="h-4 w-4 animate-spin text-red-500" />
+                                                    ) : (
+                                                        <Trash2 className="h-4 w-4 text-slate-400 hover:text-red-500" />
+                                                    )}
                                                 </Button>
                                             </div>
                                         )}

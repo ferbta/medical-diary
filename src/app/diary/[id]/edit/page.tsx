@@ -35,7 +35,7 @@ export default function EditDiaryEntryPage({ params }: { params: Promise<{ id: s
     return (
         <div className="max-w-3xl mx-auto space-y-6">
             <div className="flex items-center justify-between">
-                <h1 className="text-3xl font-bold text-white">Edit Entry</h1>
+                <h1 className="text-3xl font-bold text-white">Sửa hồ sơ</h1>
             </div>
             <DiaryEntryForm initialData={entry} isEdit />
         </div>

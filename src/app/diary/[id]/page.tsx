@@ -3,7 +3,7 @@
 import React, { useEffect, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { format } from 'date-fns';
-import { Edit, Trash2, Tag as TagIcon, ArrowLeft } from 'lucide-react';
+import { Edit, Trash2, Tag as TagIcon, ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/Loading';
 import { ImageGallery } from '@/components/ImageGallery';
@@ -14,6 +14,7 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
     const [entry, setEntry] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [isDeleting, setIsDeleting] = useState(false);
 
     useEffect(() => {
         fetchEntry();
@@ -36,6 +37,7 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
 
     const handleDelete = async () => {
         if (confirm('Bạn có chắc chắn muốn xóa ghi chép này không?')) {
+            setIsDeleting(true);
             try {
                 const res = await fetch(`/api/diary/${id}`, { method: 'DELETE' });
                 if (res.ok) {
@@ -43,6 +45,8 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
                 }
             } catch (error) {
                 console.error('Delete failed', error);
+            } finally {
+                setIsDeleting(false);
             }
         }
     };
@@ -79,8 +83,13 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
                             <Edit className="h-4 w-4 mr-2" />
                             Sửa
                         </Button>
-                        <Button variant="danger" onClick={handleDelete} className="bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white">
-                            <Trash2 className="h-4 w-4" />
+                        <Button
+                            variant="danger"
+                            onClick={handleDelete}
+                            disabled={isDeleting}
+                            className="bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white"
+                        >
+                            {isDeleting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                         </Button>
                     </div>
                 </div>

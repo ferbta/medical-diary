@@ -4,7 +4,7 @@ export default function NewDiaryEntryPage() {
     return (
         <div className="max-w-3xl mx-auto space-y-6">
             <div className="flex items-center justify-between">
-                <h1 className="text-3xl font-bold text-white">New Entry</h1>
+                <h1 className="text-3xl font-bold text-white">Hồ sơ mới</h1>
             </div>
             <DiaryEntryForm />
         </div>
