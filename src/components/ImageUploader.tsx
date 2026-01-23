@@ -97,7 +97,7 @@ export function ImageUploader({ images, onChange }: ImageUploaderProps) {
                     disabled={uploading}
                 >
                     <ImageIcon className="h-4 w-4 mr-2" />
-                    Add Images
+                    Thêm hình ảnh
                 </Button>
             </div>
         </div>

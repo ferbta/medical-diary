@@ -18,7 +18,7 @@ export function DiaryEntryCard({ entry }: DiaryEntryCardProps) {
                         </CardTitle>
                         <span className="text-xs text-slate-500 flex items-center gap-1 shrink-0">
                             <CalendarIcon className="h-3 w-3" />
-                            {format(new Date(entry.examinationDate), 'MMM d, yyyy')}
+                            {format(new Date(entry.examinationDate), 'dd/MM/yyyy')}
                         </span>
                     </div>
                 </CardHeader>
@@ -40,7 +40,7 @@ export function DiaryEntryCard({ entry }: DiaryEntryCardProps) {
                         ))}
                         {entry.images.length > 0 && (
                             <span className="px-2 py-1 bg-slate-800 text-sky-400 text-xs rounded-md">
-                                {entry.images.length} Image{entry.images.length > 1 ? 's' : ''}
+                                {entry.images.length} Ảnh
                             </span>
                         )}
                     </div>

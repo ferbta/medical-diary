@@ -25,17 +25,17 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
             if (res.ok) {
                 setEntry(await res.json());
             } else {
-                setError('Entry not found');
+                setError('Không tìm thấy ghi chép');
             }
         } catch (err) {
-            setError('Failed to load entry');
+            setError('Không thể tải ghi chép');
         } finally {
             setLoading(false);
         }
     };
 
     const handleDelete = async () => {
-        if (confirm('Are you sure you want to delete this entry?')) {
+        if (confirm('Bạn có chắc chắn muốn xóa ghi chép này không?')) {
             try {
                 const res = await fetch(`/api/diary/${id}`, { method: 'DELETE' });
                 if (res.ok) {
@@ -54,13 +54,13 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
         <div className="max-w-4xl mx-auto">
             <Button variant="ghost" onClick={() => router.back()} className="mb-6 pl-0 hover:pl-2 transition-all">
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Back
+                Quay lại
             </Button>
 
             {/* Hero Section / Images */}
             {entry.images && entry.images.length > 0 && (
                 <div className="mb-8">
-                    <h3 className="text-slate-400 text-sm font-semibold mb-3 uppercase tracking-wider">Examination Images</h3>
+                    <h3 className="text-slate-400 text-sm font-semibold mb-3 uppercase tracking-wider">Hình ảnh khám bệnh</h3>
                     <ImageGallery images={entry.images} />
                 </div>
             )}
@@ -71,13 +71,13 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
                     <div>
                         <h1 className="text-3xl font-bold text-white mb-2">{entry.title}</h1>
                         <p className="text-sky-400 font-medium">
-                            Examination Date: {format(new Date(entry.examinationDate), 'MMMM d, yyyy')}
+                            Ngày khám: {format(new Date(entry.examinationDate), 'dd/MM/yyyy')}
                         </p>
                     </div>
                     <div className="flex gap-2">
                         <Button variant="secondary" onClick={() => router.push(`/diary/${entry.id}/edit`)}>
                             <Edit className="h-4 w-4 mr-2" />
-                            Edit
+                            Sửa
                         </Button>
                         <Button variant="danger" onClick={handleDelete} className="bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white">
                             <Trash2 className="h-4 w-4" />
@@ -99,7 +99,7 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
                             {tag.name}
                         </span>
                     ))}
-                    {entry.tags.length === 0 && <span className="text-slate-500 text-sm italic">No tags</span>}
+                    {entry.tags.length === 0 && <span className="text-slate-500 text-sm italic">Không có thẻ</span>}
                 </div>
             </div>
         </div>

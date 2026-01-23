@@ -10,7 +10,7 @@ export async function GET(
 
         // Validate ID format (MongoDB ObjectId is 24 chars hex)
         if (!id || id.length !== 24) {
-            return NextResponse.json({ error: 'Invalid ID' }, { status: 400 });
+            return NextResponse.json({ error: 'ID không hợp lệ' }, { status: 400 });
         }
 
         const entry = await prisma.diaryEntry.findUnique({
@@ -22,14 +22,14 @@ export async function GET(
         });
 
         if (!entry) {
-            return NextResponse.json({ error: 'Entry not found' }, { status: 404 });
+            return NextResponse.json({ error: 'Không tìm thấy mục nhật ký' }, { status: 404 });
         }
 
         return NextResponse.json(entry);
     } catch (error) {
         console.error('Error fetching diary entry:', error);
         return NextResponse.json(
-            { error: 'Failed to fetch diary entry' },
+            { error: 'Không thể tải mục nhật ký' },
             { status: 500 }
         );
     }
@@ -60,7 +60,7 @@ export async function PUT(
         // So we delete existing images for this entry and recreate them? That changes their IDs but keeps publicIds.
         // That's acceptable for this scope.
 
-        if (!id) return NextResponse.json({ error: 'Missing ID' }, { status: 400 });
+        if (!id) return NextResponse.json({ error: 'Thiếu ID' }, { status: 400 });
 
         const updateData: any = {
             title,
@@ -103,7 +103,7 @@ export async function PUT(
     } catch (error) {
         console.error('Error updating diary entry:', error);
         return NextResponse.json(
-            { error: 'Failed to update diary entry' },
+            { error: 'Không thể cập nhật mục nhật ký' },
             { status: 500 }
         );
     }
@@ -127,7 +127,7 @@ export async function DELETE(
     } catch (error) {
         console.error('Error deleting diary entry:', error);
         return NextResponse.json(
-            { error: 'Failed to delete diary entry' },
+            { error: 'Không thể xóa mục nhật ký' },
             { status: 500 }
         );
     }

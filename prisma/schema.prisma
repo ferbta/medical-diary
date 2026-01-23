@@ -10,7 +10,7 @@ datasource db {
 model DiaryEntry {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
   title           String
-  content         String
+  content         String?
   examinationDate DateTime
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt

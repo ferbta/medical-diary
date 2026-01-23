@@ -85,7 +85,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
                             className="max-w-full max-h-full object-contain rounded-md shadow-2xl"
                         />
                         <div className="absolute bottom-[-40px] text-white/50 text-sm">
-                            Image {lightboxIndex + 1} of {images.length}
+                            Hình ảnh {lightboxIndex + 1} / {images.length}
                         </div>
                     </div>
 
