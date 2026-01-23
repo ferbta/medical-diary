@@ -9,6 +9,7 @@ import { Card, CardContent } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { ImageUploader } from '@/components/ImageUploader';
 import { Calendar } from '@/components/Calendar';
+import { Toast } from '@/components/ui/Toast';
 
 interface DiaryEntryFormProps {
     initialData?: any;
@@ -19,6 +20,7 @@ export function DiaryEntryForm({ initialData, isEdit = false }: DiaryEntryFormPr
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     const [showCalendar, setShowCalendar] = useState(false);
+    const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
     const calendarRef = useRef<HTMLDivElement>(null);
 
     const [formData, setFormData] = useState({
@@ -99,10 +101,16 @@ export function DiaryEntryForm({ initialData, isEdit = false }: DiaryEntryFormPr
             });
 
             if (res.ok) {
-                router.push('/dashboard');
-                router.refresh();
+                setToast({
+                    message: isEdit ? 'Đã cập nhật ghi chép thành công' : 'Đã tạo ghi chép mới thành công',
+                    type: 'success'
+                });
+                setTimeout(() => {
+                    router.push('/dashboard');
+                    router.refresh();
+                }, 2000);
             } else {
-                console.error('Failed to save entry');
+                setToast({ message: 'Không thể lưu ghi chép', type: 'error' });
             }
         } catch (error) {
             console.error('Error saving entry:', error);
@@ -205,6 +213,14 @@ export function DiaryEntryForm({ initialData, isEdit = false }: DiaryEntryFormPr
                     </div>
                 </form>
             </CardContent>
+
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
         </Card>
     );
 }

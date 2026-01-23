@@ -33,3 +33,10 @@ model Image {
   diaryEntryId String     @db.ObjectId
   diaryEntry   DiaryEntry @relation(fields: [diaryEntryId], references: [id], onDelete: Cascade)
 }
+
+model Admin {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  username  String  @unique
+  password  String
+  jwtToken  String?
+}
