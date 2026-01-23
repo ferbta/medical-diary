@@ -5,6 +5,7 @@ import { Tag as TagIcon, Plus, Edit2, Trash2, Save, X, AlertTriangle, Loader2 } 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { LoadingSpinner } from '@/components/ui/Loading';
+import { Toast } from '@/components/ui/Toast';
 
 interface Tag {
     id: string;
@@ -20,6 +21,7 @@ export default function TagsPage() {
     const [isCreating, setIsCreating] = useState(false);
     const [isUpdating, setIsUpdating] = useState(false);
     const [deletingId, setDeletingId] = useState<string | null>(null);
+    const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
     useEffect(() => {
         fetchTags();
@@ -54,9 +56,12 @@ export default function TagsPage() {
             if (res.ok) {
                 setNewTagName('');
                 fetchTags();
+                setToast({ message: 'Đã tạo thẻ mới thành công', type: 'success' });
             } else {
                 const data = await res.json();
-                setError(data.error || 'Không thể tạo thẻ');
+                const msg = data.error || 'Không thể tạo thẻ';
+                setError(msg);
+                setToast({ message: msg, type: 'error' });
             }
         } catch (err) {
             setError('Không thể tạo thẻ');
@@ -80,9 +85,12 @@ export default function TagsPage() {
             if (res.ok) {
                 setEditingTag(null);
                 fetchTags();
+                setToast({ message: 'Đã cập nhật thẻ thành công', type: 'success' });
             } else {
                 const data = await res.json();
-                setError(data.error || 'Không thể cập nhật thẻ');
+                const msg = data.error || 'Không thể cập nhật thẻ';
+                setError(msg);
+                setToast({ message: msg, type: 'error' });
             }
         } catch (err) {
             setError('Không thể cập nhật thẻ');
@@ -100,9 +108,12 @@ export default function TagsPage() {
             const res = await fetch(`/api/tags/${id}`, { method: 'DELETE' });
             if (res.ok) {
                 fetchTags();
+                setToast({ message: 'Đã xóa thẻ thành công', type: 'success' });
             } else {
                 const data = await res.json();
-                setError(data.error || 'Không thể xóa thẻ');
+                const msg = data.error || 'Không thể xóa thẻ';
+                setError(msg);
+                setToast({ message: msg, type: 'error' });
             }
         } catch (err) {
             setError('Không thể xóa thẻ');
@@ -226,6 +237,14 @@ export default function TagsPage() {
                     </CardContent>
                 </Card>
             </div>
+
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
         </div>
     );
 }

@@ -7,6 +7,7 @@ import { Edit, Trash2, Tag as TagIcon, ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { LoadingSpinner } from '@/components/ui/Loading';
 import { ImageGallery } from '@/components/ImageGallery';
+import { Toast } from '@/components/ui/Toast';
 
 export default function DiaryDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = use(params);
@@ -15,6 +16,7 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
     const [isDeleting, setIsDeleting] = useState(false);
+    const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
     useEffect(() => {
         fetchEntry();
@@ -41,10 +43,16 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
             try {
                 const res = await fetch(`/api/diary/${id}`, { method: 'DELETE' });
                 if (res.ok) {
-                    router.push('/dashboard');
+                    setToast({ message: 'Đã xóa ghi chép thành công', type: 'success' });
+                    setTimeout(() => {
+                        router.push('/dashboard');
+                    }, 2000);
+                } else {
+                    setToast({ message: 'Không thể xóa ghi chép', type: 'error' });
                 }
             } catch (error) {
                 console.error('Delete failed', error);
+                setToast({ message: 'Đã xảy ra lỗi khi xóa', type: 'error' });
             } finally {
                 setIsDeleting(false);
             }
@@ -111,6 +119,14 @@ export default function DiaryDetailPage({ params }: { params: Promise<{ id: stri
                     {entry.tags.length === 0 && <span className="text-slate-500 text-sm italic">Không có thẻ</span>}
                 </div>
             </div>
+
+            {toast && (
+                <Toast
+                    message={toast.message}
+                    type={toast.type}
+                    onClose={() => setToast(null)}
+                />
+            )}
         </div>
     );
 }
