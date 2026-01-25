@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 import { SignJWT } from 'jose';
 import { cookies } from 'next/headers';
 
-const prisma = new PrismaClient();
+
 const SECRET = new TextEncoder().encode(process.env.SECERT_KEY || 'default_secret');
 
 export async function POST(request: Request) {
