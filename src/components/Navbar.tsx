@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Activity, Book, Tag, LogOut } from 'lucide-react';
 import { clsx } from 'clsx';
 import { useRouter } from 'next/navigation';
+import { signOut } from 'next-auth/react';
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -19,15 +20,7 @@ export default function Navbar() {
     ];
 
     const handleLogout = async () => {
-        try {
-            const res = await fetch('/api/auth/logout', { method: 'POST' });
-            if (res.ok) {
-                router.push('/');
-                router.refresh();
-            }
-        } catch (error) {
-            console.error('Logout failed', error);
-        }
+        await signOut({ callbackUrl: '/' });
     };
 
     return (

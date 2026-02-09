@@ -2,10 +2,10 @@
 
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { signIn } from 'next-auth/react';
 import { Activity, Lock, User, Eye, EyeOff, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import { Toast } from '@/components/ui/Toast';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -14,7 +14,6 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [showToast, setShowToast] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,26 +21,23 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+      const res = await signIn('credentials', {
+        username,
+        password,
+        redirect: false,
       });
 
-      if (res.ok) {
-        setShowToast(true);
-        // Redirect after 5 seconds
-        setTimeout(() => {
-          router.push('/dashboard');
-          router.refresh();
-        }, 5000);
+      if (res?.ok) {
+        router.push('/dashboard');
+        router.refresh();
+        // Keep loading true during redirect
+        return;
       } else {
-        const data = await res.json();
-        setError(data.error || 'Đăng nhập thất bại');
+        setError(res?.error || 'Đăng nhập thất bại');
+        setLoading(false);
       }
     } catch (err) {
       setError('Lỗi kết nối máy chủ');
-    } finally {
       setLoading(false);
     }
   };
@@ -114,13 +110,6 @@ export default function LoginPage() {
           </form>
         </CardContent>
       </Card>
-
-      {showToast && (
-        <Toast
-          message="Đăng nhập thành công! Đang chuyển hướng sau 5 giây..."
-          onClose={() => setShowToast(false)}
-        />
-      )}
     </div>
   );
 }
